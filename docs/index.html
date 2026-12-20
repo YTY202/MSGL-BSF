@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MSGL–BSF | Metabolite–Disease Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="entities.js"></script>
+  <script defer src="scores.js"></script>
+  <script defer src="datasets.js"></script>
+  <script defer src="smdd-data.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="./index.html" class="brand" title="Query, visualize, download and analyze shared metabolites"><span aria-hidden="true">◈</span> MSGL–BSF</a>
+    <nav aria-label="Main navigation"><a href="#search">Search</a>
+      <label class="dataset-picker" for="dataset"><span>Dataset</span>
+        <select id="dataset"><option value="main">Full benchmark dataset</option><option value="smdd">SMDD</option></select>
+      </label>
+      <a href="shared-metabolites.html">Shared metabolites across multiple diseases</a>
+    </nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap heroGrid">
+      <div><p class="dataset-name" id="dataset-name">Full benchmark dataset</p><h1>Metabolite–Disease Atlas</h1>
+        <p id="intro">Explore MSGL–BSF predictions and recorded associations.</p></div>
+      <dl>
+        <div><dt>Diseases</dt><dd id="disease-count">265</dd></div>
+        <div><dt>Metabolites</dt><dd id="metabolite-count">2,315</dd></div>
+        <div><dt id="third-label">Recorded pairs</dt><dd id="third-count">4,763</dd></div>
+      </dl>
+    </div></section>
+    <div class="wrap workspace">
+      <section class="panel search" id="search">
+        <h2>Association search</h2>
+        <form id="form">
+          <label><span>Disease</span><input id="d" type="search" list="ds" autocomplete="off" placeholder="Disease name / MeSH ID"><datalist id="ds"></datalist></label>
+          <label><span>Metabolite</span><input id="m" type="search" list="ms" autocomplete="off" placeholder="Metabolite name / HMDB ID"><datalist id="ms"></datalist></label>
+          <button class="primary" type="submit">Search</button>
+        </form>
+        <div class="examples" aria-label="Example searches">
+          <div class="example-row"><span>Diseases</span><div id="disease-examples"></div></div>
+          <div class="example-row"><span>Metabolites</span><div id="metabolite-examples"></div></div>
+        </div>
+        <details><summary>Browse the full index</summary><div class="browse">
+          <label><span>Browse diseases</span><select id="bd"></select></label>
+          <label><span>Browse metabolites</span><select id="bm"></select></label>
+        </div></details>
+        <div id="message" role="status"></div><div id="matches"></div>
+      </section>
+      <section class="panel result" id="results" hidden>
+        <div class="resultTitle"><div><p class="result-dataset" id="result-dataset"></p><h2 id="query"></h2><span id="counts"></span></div><button id="csv">Export CSV</button></div>
+        <div class="controls">
+          <div class="tabs" role="group" aria-label="View"><button data-view="table">Table</button><button data-view="graph">Network</button><button data-view="stats">Analytics</button></div>
+          <div class="filter"><label id="record-filter">Record <select id="record"><option value="all">All</option><option value="yes">Recorded</option><option value="no">Unrecorded</option></select></label><label>Min. score <input type="number" id="minimum" min="0" max="1" step="any" value="0"></label></div>
+        </div>
+        <p id="record-note" class="record-note" hidden>Recorded and Unrecorded correspond to values 1 and 0 in the supplied association matrix.</p>
+        <div id="content"></div>
+        <div id="pager"><button id="prev">Previous</button><span id="pages"></span><button id="next">Next</button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
